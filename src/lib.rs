@@ -7,8 +7,11 @@
 
 #![forbid(unsafe_code)]
 
-use std::fmt;
+/// Freedesktop `.menu` file parsing.
+pub mod menu;
+
 use std::collections::BTreeMap;
+use std::fmt;
 
 /// Errors for `AssetError` operations. Fail-fast: invalid input is rejected.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -44,30 +47,48 @@ pub struct AssetRegistry {
 
 impl AssetRegistry {
     /// Empty registry.
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Register an asset; fails on empty name/path or duplicate name.
-    pub fn register(&mut self, name: impl Into<String>, path: impl Into<String>) -> Result<(), AssetError> {
+    pub fn register(
+        &mut self,
+        name: impl Into<String>,
+        path: impl Into<String>,
+    ) -> Result<(), AssetError> {
         let name = name.into();
         let path = path.into();
-        if name.trim().is_empty() { return Err(AssetError::EmptyName); }
-        if path.trim().is_empty() { return Err(AssetError::EmptyPath(name)); }
-        if self.assets.contains_key(&name) { return Err(AssetError::Duplicate(name)); }
+        if name.trim().is_empty() {
+            return Err(AssetError::EmptyName);
+        }
+        if path.trim().is_empty() {
+            return Err(AssetError::EmptyPath(name));
+        }
+        if self.assets.contains_key(&name) {
+            return Err(AssetError::Duplicate(name));
+        }
         self.assets.insert(name, path);
         Ok(())
     }
 
     /// Resolve an asset name to its path.
     pub fn resolve(&self, name: &str) -> Result<&str, AssetError> {
-        self.assets.get(name).map(String::as_str)
+        self.assets
+            .get(name)
+            .map(String::as_str)
             .ok_or_else(|| AssetError::NotFound(name.to_string()))
     }
 
     /// Number of assets.
-    pub fn len(&self) -> usize { self.assets.len() }
+    pub fn len(&self) -> usize {
+        self.assets.len()
+    }
 
     /// Whether empty.
-    pub fn is_empty(&self) -> bool { self.assets.is_empty() }
+    pub fn is_empty(&self) -> bool {
+        self.assets.is_empty()
+    }
 }
 
 #[cfg(test)]
@@ -85,20 +106,28 @@ mod tests {
     fn duplicate_fails() {
         let mut r = AssetRegistry::new();
         r.register("a", "/p").unwrap();
-        assert!(matches!(r.register("a", "/q"), Err(AssetError::Duplicate(_))));
+        assert!(matches!(
+            r.register("a", "/q"),
+            Err(AssetError::Duplicate(_))
+        ));
     }
 
     #[test]
     fn empty_path_fails() {
         let mut r = AssetRegistry::new();
-        assert!(matches!(r.register("a", " "), Err(AssetError::EmptyPath(_))));
+        assert!(matches!(
+            r.register("a", " "),
+            Err(AssetError::EmptyPath(_))
+        ));
     }
 
     #[test]
     fn resolve_missing_fails() {
-        assert!(matches!(AssetRegistry::new().resolve("x"), Err(AssetError::NotFound(_))));
+        assert!(matches!(
+            AssetRegistry::new().resolve("x"),
+            Err(AssetError::NotFound(_))
+        ));
     }
-
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
@@ -110,6 +139,13 @@ pub struct Component {
 impl Component {
     /// Create the component handle.
     pub fn new() -> Self {
-        Self { name: "SigmaOS Component" }
+        Self {
+            name: "SigmaOS Component",
+        }
+    }
+
+    /// Component name.
+    pub fn name(&self) -> &'static str {
+        self.name
     }
 }
