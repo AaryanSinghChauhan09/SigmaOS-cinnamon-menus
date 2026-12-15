@@ -17,16 +17,21 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-cinnamon-menus <command>\n\
+const USAGE: &str = "usage: sigmaos-cinnamon-menus <command>\n\
          \n\
          commands:\n\
          \x20 parse <file.menu>\n\
          \x20 validate <file.menu>\n\
-         \x20 tree <dir>"
-    );
+         \x20 tree <dir>";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn dump_menu(m: &MenuFile, depth: usize, out: &mut String) {
@@ -107,7 +112,7 @@ fn collect_menu_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) -> std::io:
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let Some((cmd, rest)) = args.split_first() else {
         usage();
