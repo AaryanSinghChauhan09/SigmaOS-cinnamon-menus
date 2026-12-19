@@ -1,6 +1,6 @@
 ---
 name: sigmaos-cinnamon-menus-maintenance
-description: Maintain SigmaOS-cinnamon-menus (system): Part of SigmaOS multi-repository architecture.
+description: "Maintain SigmaOS-cinnamon-menus (system): Part of SigmaOS multi-repository architecture."
 ---
 
 # SigmaOS-cinnamon-menus Maintenance & Parity Skill
