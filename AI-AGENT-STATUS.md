@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-cinnamon-menus
-- **Description:** Part of SigmaOS multi-repository architecture.
+- **Description:** XDG desktop menu file parser and registry - submenu walk, launchable entries
 - **Implementation:** Rust — 4 source file(s), ~1149 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs: add declared dependency links to README (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs(skill): sync skills/ mirror with filled .agents status (2026-12-21)
+- **Working tree:** 2 uncommitted change(s)
 
 ## Connection status
 

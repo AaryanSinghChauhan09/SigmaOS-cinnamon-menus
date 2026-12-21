@@ -3,7 +3,7 @@ name = "SigmaOS-cinnamon-menus"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Part of SigmaOS multi-repository architecture."
+description = "XDG desktop menu file parser and registry - submenu walk, launchable entries"
 upstream = []
 
 [contract]

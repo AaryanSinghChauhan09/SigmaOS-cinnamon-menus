@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Part of SigmaOS multi-repository architecture.
+- **Description:** XDG desktop menu file parser and registry - submenu walk, launchable entries
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-cinnamon-menus` · Version `0.1.0` · Kind `menus` · Category `Desktop/UI`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
