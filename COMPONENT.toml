@@ -7,7 +7,7 @@ description = "XDG desktop menu file parser and registry - submenu walk, launcha
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-cinnamon-menus"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
