@@ -7,6 +7,12 @@
 - **Provides:** `component`
 - **Depends on:** `SigmaOS-system`
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-desktop-environment`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-desktop-environment. Repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
