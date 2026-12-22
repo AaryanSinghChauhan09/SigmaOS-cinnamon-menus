@@ -4,7 +4,7 @@ Part of SigmaOS multi-repository architecture
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-cinnamon-menus`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
