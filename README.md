@@ -1,6 +1,6 @@
 # SigmaOS-cinnamon-menus
 
-- **Description:** Part of SigmaOS multi-repository architecture.
+- **Description:** XDG desktop menu file parser and registry - submenu walk, launchable entries
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 3 source file(s), ~1133 non-empty LOC
 - **Tests:** `tests/` present
