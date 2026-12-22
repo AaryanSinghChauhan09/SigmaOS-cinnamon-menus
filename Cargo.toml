@@ -3,7 +3,7 @@ name = "sigmaos_cinnamon_menus"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS cinnamon-menus component SigmaOS-native component"
+description = "XDG desktop menu file parser and registry - submenu walk, launchable entries"
 
 [lib]
 name = "sigmaos_cinnamon_menus"
