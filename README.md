@@ -1,7 +1,7 @@
 # SigmaOS-cinnamon-menus
 
 - **Description:** XDG desktop menu file parser and registry - submenu walk, launchable entries
-- **Language:** rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Consolidated
 - **Implementation:** Rust crate — 3 source file(s), ~1133 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-cinnamon-menus`
@@ -43,7 +43,7 @@ cargo run --release -- --help
 ## What's next
 
 - Declared next milestone: Hardware and runtime integration
-- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
