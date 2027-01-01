@@ -1,0 +1,1 @@
+**SigmaOS-cinnamon-menus** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-cinnamon-menus) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-cinnamon-menus/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
