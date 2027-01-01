@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: XDG desktop menu file parser and registry - submenu walk, launchable entries
- XDG desktop menu file parser and registry - submenu walk, launchable entries
+ SigmaOS component: XDG desktop menu file parser and registry - submenu walk, launchable entries
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
